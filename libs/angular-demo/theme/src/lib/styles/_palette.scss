@@ -1,0 +1,8 @@
+// ============================================================================
+// angular-demo app palette — overrides the shared defaults.
+// Change these palettes to give this specific app its own brand colors.
+// ============================================================================
+@use '@angular/material' as mat;
+
+$primary: mat.$violet-palette;
+$tertiary: mat.$cyan-palette;

@@ -1,0 +1,11 @@
+// ============================================================================
+// Default palette — used when an app does NOT supply its own overrides.
+// Angular Material M3 theming: define a theme with mat.theme().
+// ============================================================================
+@use '@angular/material' as mat;
+
+// ------------------------------------------------------------------
+// Default color tokens — apps override by providing their own palette.
+// ------------------------------------------------------------------
+$primary: mat.$blue-palette;
+$tertiary: mat.$orange-palette;

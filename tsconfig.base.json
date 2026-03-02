@@ -1,0 +1,25 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "node",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "es2015",
+    "module": "esnext",
+    "lib": ["es2020", "dom"],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@monorepo/shared/ui": ["libs/shared/ui/src/index.ts"],
+      "@monorepo/shared/ui-shell": ["libs/shared/ui-shell/src/index.ts"],
+      "@monorepo/angular-demo/theme": ["libs/angular-demo/theme/src/index.ts"],
+      "@monorepo/shared/theme": ["libs/shared/theme/src/index.ts"]
+    }
+  },
+  "exclude": ["node_modules", "tmp"]
+}

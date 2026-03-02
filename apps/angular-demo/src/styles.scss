@@ -1,0 +1,20 @@
+// ============================================================================
+// angular-demo global styles
+// ============================================================================
+@use 'libs/angular-demo/theme/src/lib' as app-theme;
+
+@include app-theme.apply();
+// @include app-theme.apply($color-scheme: light);   // force light
+// @include app-theme.apply($color-scheme: dark);    // force dark
+
+// Full-height layout required for the Material sidenav shell
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+app-root {
+  display: block;
+  height: 100%;
+}

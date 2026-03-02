@@ -1,0 +1,65 @@
+// ============================================================================
+// Shared theme mixin — THE single entry point consumed by every app.
+//
+// Angular Material v19+ uses mat.theme() — a single mixin that outputs
+// CSS custom properties (design tokens) for all components at once.
+// No more mat.define-theme() + mat.all-component-themes().
+//
+// Usage (from an app's styles.scss):
+//
+//   @use 'libs/shared/theme/src/lib' as app-theme;
+//   @include app-theme.apply();
+//
+// Or override palette from the shared mixin directly:
+//
+//   @use '@angular/material' as mat;
+//   @use 'libs/shared/theme/src/lib/styles/theme' as shared;
+//   @include shared.apply($primary: mat.$violet-palette);
+// ============================================================================
+@use '@angular/material' as mat;
+@use './palette' as defaults;
+@use './typography' as typo;
+
+/// Apply the full Material 3 theme using the modern mat.theme() API.
+///
+/// @param {Map}    $primary    - M3 palette map (default: blue)
+/// @param {Map}    $tertiary   - M3 palette map (default: orange)
+/// @param {String} $color-scheme - 'light', 'dark', or 'light dark' (default: light dark)
+@mixin apply(
+  $primary: defaults.$primary,
+  $tertiary: defaults.$tertiary,
+  $color-scheme: light dark
+) {
+  html {
+    // Tells the browser which mode to use; 'light dark' follows system preference.
+    color-scheme: #{$color-scheme};
+
+    // mat.theme() is the v19+ API — outputs all component CSS variables in one call.
+    @include mat.theme((
+      color: (
+        primary: $primary,
+        tertiary: $tertiary,
+      ),
+      typography: (
+        brand-family: typo.$brand-family,
+        bold-weight: typo.$bold-weight,
+        medium-weight: typo.$medium-weight,
+        regular-weight: typo.$regular-weight,
+      ),
+      density: 0,
+    ));
+
+    // mat.theme() already emits all typography CSS custom properties.
+    // mat.typography-hierarchy() is only needed if you want extra utility
+    // classes (.mat-headline-large etc.) — add it back with a $theme arg if required.
+  }
+
+  // Honour the theme's surface/on-surface tokens as app defaults.
+  body {
+    margin: 0;
+    background: var(--mat-sys-surface);
+    color: var(--mat-sys-on-surface);
+    font-family: #{typo.$brand-family};
+  }
+}
+

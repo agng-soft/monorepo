@@ -1,0 +1,7 @@
+// ============================================================================
+// Public SCSS API — barrel file for the styles layer.
+// Consumers: @use '@monorepo/shared/theme' as shared-theme;
+// ============================================================================
+@forward './styles/theme';
+@forward './styles/palette';
+@forward './styles/typography';

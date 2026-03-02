@@ -1,0 +1,20 @@
+// ============================================================================
+// angular-demo theme entry point.
+//
+// Delegates to the shared theme mixin, supplying this app's palette.
+// Apps should reference this file via the workspace-root includePath:
+//   @use 'libs/angular-demo/theme/src/lib' as app-theme;
+//   @include app-theme.apply();
+// ============================================================================
+@use 'libs/shared/theme/src/lib/styles/theme' as shared;
+@use './styles/palette' as palette;
+
+/// Apply the angular-demo theme.
+/// @param {String} $color-scheme - 'light', 'dark', or 'light dark' (default)
+@mixin apply($color-scheme: light dark) {
+  @include shared.apply(
+    $primary: palette.$primary,
+    $tertiary: palette.$tertiary,
+    $color-scheme: $color-scheme,
+  );
+}
